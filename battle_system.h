@@ -68,4 +68,6 @@ int roundNumber;
 char summary[ROUND_SUMMARY_SIZE];
 }RoundLog;
 
+void initializeTypes(Type *type);
+
 #endif
