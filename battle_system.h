@@ -70,4 +70,5 @@ char summary[ROUND_SUMMARY_SIZE];
 
 void initializeTypes(Type *type);
 Move *initializeMoves(Type *types,int *moveCount);
+Pokemon *initializePokemons(Type *types, Move *moves, int *pokemonCount, int *moveCount);
 #endif
