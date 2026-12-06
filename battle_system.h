@@ -34,7 +34,7 @@ typedef struct {
 char name[NAME_SIZE];
 Type type;
 MoveCategory category;
-int power;
+double power;
 int range;
 }Move;
 
@@ -69,5 +69,5 @@ char summary[ROUND_SUMMARY_SIZE];
 }RoundLog;
 
 void initializeTypes(Type *type);
-
+Move *initializeMoves(Type *types,int *moveCount);
 #endif
