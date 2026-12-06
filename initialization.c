@@ -165,7 +165,7 @@ Pokemon *initializePokemons(Type *types, Move *moves, int *pokemonCount, int *mo
         {
             strcpy(pokemon[i].types[1].name, "None");
         }
-     
+
         // Set the current HP to max HP
         pokemon[i].currentHP = pokemon[i].maxHP;
 
@@ -199,4 +199,54 @@ Pokemon *initializePokemons(Type *types, Move *moves, int *pokemonCount, int *mo
     *pokemonCount = pokemon_count;
     fclose(file);
     return pokemon;
+}
+
+void initialize(Type *types, Move **moves, int *moveCount, Pokemon **pokemons, int *pokemonCount, Player *player1, Player *player2)
+{
+    initializeTypes(types);
+    *moves = initializeMoves(types, moveCount);
+    *pokemons = initializePokemons(types, *moves, pokemonCount, moveCount);
+
+    strcpy(player1->name, "Player 1");
+    strcpy(player2->name, "Player 2");
+    player1->currentIndex = 1;
+    player2->currentIndex = 1;
+
+    Pokemon *pool = *pokemons;
+    int used[2 * TEAM_SIZE];
+
+    // Initialize the used array to -1 to avoid using the same pokemon twice
+    for (int i = 0; i < 2 * TEAM_SIZE; i++)
+    {
+        used[i] = -1;
+    }
+
+    for (int i = 0; i < 2 * TEAM_SIZE; i++)
+    {
+        int index = rand() % (*pokemonCount);
+
+        // Check if the index has already been used
+        for (int j = 0; j < 2 * TEAM_SIZE; j++)
+        {
+            if (index == used[j])
+            {
+                index = rand() % (*pokemonCount);
+                j = -1;
+            }
+        }
+        used[i] = index;
+
+        // Firstly assign the pokemon to player1's team, then to player2's team
+        if (i < TEAM_SIZE)
+        {
+            player1->Pokemons[i] = pool[index];
+        }
+        else
+        {
+            player2->Pokemons[i - TEAM_SIZE] = pool[index];
+        }
+
+        player1->position = (Position){0, 4};
+        player2->position = (Position){9, 4};
+    }
 }

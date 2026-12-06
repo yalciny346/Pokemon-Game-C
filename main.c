@@ -1,22 +1,19 @@
 #include <stdio.h>
 #include "battle_system.h"
 
-int main(void) {
-    TypeEffect eff = {"Fire", "Grass", 2.0};
-    Type t = {0};
-    Move m = {0};
-    Position pos = {0, 4};
-    Pokemon p = {0};
-   Player pl = {.name = "Player1", .currentIndex = 1, .position = pos};
-    RoundLog log = {1, "Start"};
+int main()
+{
 
-    (void)eff;
-    (void)t;        
-    (void)m;
-    (void)pl;
-    (void)log;
-    p.currentHP = p.maxHP;
-    (void)p;
-printf("Battle system initialized successfully.\n");
+    Type types[18];
+    Move *moves = NULL;
+    Pokemon *pokemons = NULL;
+    int moveCount = 0, pokemonCount = 0;
+    Player player1, player2;
+
+    initialize(types, &moves, &moveCount, &pokemons, &pokemonCount, &player1, &player2);
+
+    free(pokemons);
+    free(moves);
+
     return 0;
 }
