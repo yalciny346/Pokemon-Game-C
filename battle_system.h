@@ -80,4 +80,6 @@ Move *initializeMoves(Type *types, int *moveCount);
 Pokemon *initializePokemons(Type *types, Move *moves, int *pokemonCount, int *moveCount);
 void initialize(Type *types, Move **moves, int *moveCount, Pokemon **pokemons, int *pokemonCount, Player *player1, Player *player2);
 
+int calculateDistance(Position player1, Position player2);
+void printBoard(Player *player1, Player *player2);
 #endif
