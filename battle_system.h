@@ -82,4 +82,6 @@ void initialize(Type *types, Move **moves, int *moveCount, Pokemon **pokemons, i
 
 int calculateDistance(Position player1, Position player2);
 void printBoard(Player *player1, Player *player2);
+void applyDamage(Pokemon *attacker, Pokemon *defender, Move *move);
+void battleRound(Player *player1, Player *player2, RoundLog *roundLog);
 #endif
