@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
 
 void initializeTypes(Type *type)
 {
@@ -112,6 +111,7 @@ Pokemon *initializePokemons(Type *types, Move *moves, int *pokemonCount, int *mo
     if (file == NULL)
     {
         printf("Error opening file\n");
+        freeMemory(moves, NULL);
         exit(1);
     }
 
@@ -129,6 +129,7 @@ Pokemon *initializePokemons(Type *types, Move *moves, int *pokemonCount, int *mo
     if (file == NULL)
     {
         printf("Error opening file");
+        freeMemory(moves, NULL);
         exit(1);
     }
 
@@ -136,6 +137,7 @@ Pokemon *initializePokemons(Type *types, Move *moves, int *pokemonCount, int *mo
     if (pokemon == NULL)
     {
         printf("Error allocating memory");
+        freeMemory(moves, pokemon);
         exit(1);
     }
 
@@ -249,4 +251,10 @@ void initialize(Type *types, Move **moves, int *moveCount, Pokemon **pokemons, i
         player1->position = (Position){0, 4};
         player2->position = (Position){9, 4};
     }
+}
+
+void freeMemory(Move *moves, Pokemon *pokemons)
+{
+    free(moves);
+    free(pokemons);
 }

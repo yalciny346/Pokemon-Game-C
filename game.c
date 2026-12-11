@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
 #define BOARD_SIZE 10
 
 int calculateDistance(Position player1, Position player2)

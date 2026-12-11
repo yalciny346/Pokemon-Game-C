@@ -1,10 +1,6 @@
 #ifndef BATTLE_SYSTEM_H
 #define BATTLE_SYSTEM_H
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 // Constants Configuration
 #define NAME_SIZE 50
 #define TYPE_EFFECT_COUNT 19
@@ -85,4 +81,6 @@ void printBoard(Player *player1, Player *player2);
 void applyDamage(Pokemon *attacker, Pokemon *defender, Move *move);
 void battleRound(Player *player1, Player *player2, RoundLog *roundLog);
 void game(Player *player1, Player *player2);
+
+void freeMemory(Move *moves, Pokemon *pokemons);
 #endif
