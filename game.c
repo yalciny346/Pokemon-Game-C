@@ -444,3 +444,60 @@ void battleRound(Player *player1, Player *player2, RoundLog *roundLog)
     strcat(Player1Summary, Player2Summary);
     strcpy(roundLog->summary, Player1Summary);
 }
+
+void game(Player *player1, Player *player2)
+{
+
+    int roundNumber = 0;
+    RoundLog *roundLog = NULL;
+    // Start the round loop, which continues until one player has no remaining Pokemon
+    while (true)
+    {
+        RoundLog *newLog = realloc(roundLog, (roundNumber + 1) * sizeof *roundLog);
+        if (newLog == NULL)
+        {
+            printf("Error allocating battle history.\n");
+            free(roundLog);
+            return;
+        }
+
+        roundLog = newLog;
+        roundLog[roundNumber].roundNumber = roundNumber + 1;
+        battleRound(player1, player2, &newLog[roundNumber]);
+        roundNumber++;
+
+        // Check if any player has won
+        int player1AlivePokemons = 0;
+        int player2AlivePokemons = 0;
+
+        for (int i = 0; i < TEAM_SIZE; i++)
+        {
+            if (player1->Pokemons[i].currentHP > 0)
+            {
+                player1AlivePokemons++;
+            }
+            if (player2->Pokemons[i].currentHP > 0)
+            {
+                player2AlivePokemons++;
+            }
+        }
+
+        if (player1AlivePokemons == 0)
+        {
+            printf("\nPlayer 2 wins!\n");
+            break;
+        }
+        else if (player2AlivePokemons == 0)
+        {
+            printf("\nPlayer 1 wins!\n");
+            break;
+        }
+    }
+
+    // Print the round summaries after the game has ended
+    for (int i = 0; i < roundNumber; i++)
+    {
+        printf("Round %d: %s\n", roundLog[i].roundNumber, roundLog[i].summary);
+    }
+    free(roundLog);
+}

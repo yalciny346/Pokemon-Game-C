@@ -12,6 +12,7 @@ int main()
 
     initialize(types, &moves, &moveCount, &pokemons, &pokemonCount, &player1, &player2);
 
+    game(&player1, &player2);
     free(pokemons);
     free(moves);
 
